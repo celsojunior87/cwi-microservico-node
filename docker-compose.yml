@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  microsservico-node:
+    build: .
+    container_name: microsservico_node
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    networks:
+      - microsservico
+
+networks:
+  microsservico:
+    driver: bridge
